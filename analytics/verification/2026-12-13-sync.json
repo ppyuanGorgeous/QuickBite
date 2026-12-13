@@ -1,0 +1,25 @@
+{
+  "verified_date": "2026-12-13",
+  "platform": "macOS ARM64",
+  "python_analytics_tests": {"passed": 19, "failed": 0},
+  "java_selected_unit_tests": {"passed": 11, "failed": 0, "mock_based": true},
+  "java_suites": [
+    "com.laioffer.onlineorder.CartServiceTests",
+    "com.laioffer.onlineorder.service.CheckoutServiceTests",
+    "com.laioffer.onlineorder.service.AnalyticsEventServiceTests"
+  ],
+  "backend_boot_jar": "passed",
+  "frontend_tests": {"passed": 10, "failed": 0},
+  "frontend_lint": "passed",
+  "frontend_production_build": "passed",
+  "postgresql_integration_run": false,
+  "full_spring_context_suite_run": false,
+  "performance_harness_run": false,
+  "linux_run": false,
+  "cloud_accessed": false,
+  "limitations": [
+    "Analytics correctness fixtures are synthetic and are not real business outcomes.",
+    "Selected Java tests use Mockito and do not verify PostgreSQL locking or transaction rollback.",
+    "The benchmark harness currently uses macOS hardware probes; no new latency or throughput result is claimed."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "verified_date": "2026-12-09",
+  "extension_added": "December 2026",
+  "python_tests": {
+    "total": 17,
+    "sqlite_pipeline_tests": 14,
+    "mocked_psql_export_tests": 3,
+    "passed": 17
+  },
+  "java": {
+    "production_compile": "passed offline",
+    "suites": [
+      {
+        "class": "com.laioffer.onlineorder.CartServiceTests",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.laioffer.onlineorder.service.AnalyticsEventServiceTests",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      {
+        "class": "com.laioffer.onlineorder.service.CheckoutServiceTests",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      }
+    ],
+    "database_integration_run": false,
+    "full_context_suite_run": false
+  },
+  "postgresql_live_export_run": false,
+  "cloud_accessed": false,
+  "source_business_checkout_run": false,
+  "synthetic_metrics_after_incremental": {
+    "daily_orders": [
+      {
+        "date_key": "2026-12-01",
+        "completed_orders": 2,
+        "order_value_cents": 3800,
+        "average_order_value_cents": 1900.0
+      },
+      {
+        "date_key": "2026-12-02",
+        "completed_orders": 2,
+        "order_value_cents": 1500,
+        "average_order_value_cents": 750.0
+      }
+    ],
+    "repeat_purchase": [
+      {
+        "purchasing_customers": 2,
+        "repeat_customers": 2,
+        "repeat_customer_rate": 1.0
+      }
+    ],
+    "funnel": [
+      {
+        "viewed_sessions": 3,
+        "added_sessions": 3,
+        "checkout_started_sessions": 2,
+        "completed_sessions": 2,
+        "view_to_checkout_rate": 0.666667
+      }
+    ]
+  },
+  "limitations": [
+    "Synthetic fixture values are not real users, payments, revenue, scale, retention or conversion results.",
+    "PostgreSQL archive/migration/export and Spring transaction behavior require a real database integration test before deployment.",
+    "API funnel is authenticated, server-observed customer/session/UTC-day activity; best-effort observation events may be missing.",
+    "Source extraction is a full consistent read-only snapshot; ingestion applies versioned incremental upserts, not CDC."
+  ]
+}
