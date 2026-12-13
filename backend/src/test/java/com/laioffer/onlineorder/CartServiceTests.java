@@ -58,7 +58,7 @@ public class CartServiceTests {
 
 
         // Mock repository method calls
-        Mockito.when(cartRepository.getByCustomerId(customerId)).thenReturn(cartEntity);
+        Mockito.when(cartRepository.getByCustomerIdForUpdate(customerId)).thenReturn(cartEntity);
         Mockito.when(menuItemRepository.findById(menuItemId)).thenReturn(Optional.of(menuItem));
         Mockito.when(orderItemRepository.findByCartIdAndMenuItemId(cartId, menuItemId)).thenReturn(null);
 
@@ -87,7 +87,7 @@ public class CartServiceTests {
 
 
         // Mock repository method calls
-        Mockito.when(cartRepository.getByCustomerId(customerId)).thenReturn(cartEntity);
+        Mockito.when(cartRepository.getByCustomerIdForUpdate(customerId)).thenReturn(cartEntity);
         Mockito.when(menuItemRepository.findById(menuItemId)).thenReturn(Optional.of(menuItem));
         Mockito.when(orderItemRepository.findByCartIdAndMenuItemId(cartId, menuItemId)).thenReturn(orderItemEntity);
 
@@ -146,7 +146,7 @@ public class CartServiceTests {
 
 
         // Mock repository method calls
-        Mockito.when(cartRepository.getByCustomerId(customerId)).thenReturn(cartEntity);
+        Mockito.when(cartRepository.getByCustomerIdForUpdate(customerId)).thenReturn(cartEntity);
 
 
         // Perform the method under test

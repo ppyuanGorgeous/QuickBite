@@ -1,3 +1,7 @@
+-- Local reset only. Existing installations apply analytics-source-schema.sql alone.
+DROP TABLE IF EXISTS analytics_events;
+DROP TABLE IF EXISTS checkout_order_lines;
+DROP TABLE IF EXISTS checkout_orders;
 DROP TABLE IF EXISTS order_items;
 DROP TABLE IF EXISTS menu_items;
 DROP TABLE IF EXISTS restaurants;
