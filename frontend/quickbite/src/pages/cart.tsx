@@ -153,7 +153,7 @@ export function CartPage({ checkout = false }: { checkout?: boolean }) {
           )}
           {cart.isFetching && !checkoutMutation.isPending && <p role="status">Updating your cart...</p>}
           {checkout && (
-            <p className="checkout-disclosure">This demo checkout clears your cart. No payment is collected.</p>
+            <p className="checkout-disclosure">Checkout saves your order summary and clears your cart. No payment is collected.</p>
           )}
         </aside>
       </div>
