@@ -10,10 +10,15 @@ A food-ordering web application built with **React, TypeScript, Spring Boot, and
 - **Backend engineering:** controller/service/repository layers, Spring Data JDBC, and Caffeine caching for restaurant and menu data.
 - **Cart APIs:** retrieve a customer's cart, add menu items, update quantities and totals, and clear the cart.
 - **Live cart and checkout:** display server-provided cart contents and totals, submit checkout once, and show a session-bound summary only after the server confirms success.
+- **Checkout persistence:** archive order and line-item snapshots with exact cent amounts, cart-row locking, and a completion event in one database transaction.
+- **Product analytics:** authenticated API funnel events, a read-only PostgreSQL export, Python/SQLite incremental ingestion, a star schema, data-quality gates, and SQL checkout/funnel/repeat-purchase metrics.
+- **Performance tooling:** a reproducible local HTTP/PostgreSQL load harness with synthetic accounts, latency distributions, request records, and database correctness checks. See the [benchmark guide](performance/README.md) for its platform requirements and measurement scope.
 
 ## Current scope
 
-Restaurant browsing, authentication, shopping carts, and checkout use the backend API. Cart and checkout routes require sign-in and include loading, empty, and recoverable error states. Checkout waits for a successful server response before showing a summary, clears cached cart contents, and prevents duplicate submissions. The backend checkout endpoint clears the cart. Payment processing and persistent order history are not implemented.
+Restaurant browsing, authentication, shopping carts, and checkout use the backend API. Cart and checkout routes require sign-in and include loading, empty, and recoverable error states. Checkout waits for a successful server response before showing a summary, clears cached cart contents, and blocks repeated client clicks. The December 2026 analytics extension saves order and line-item snapshots in PostgreSQL before clearing the cart, and records authenticated API funnel events. Payment processing and an order-history user interface are not implemented.
+
+The [analytics module](analytics/README.md) adds a read-only PostgreSQL CSV export, Python/SQLite cleaning and incremental upserts, a fact/dimension model, quality checks, and SQL metrics. Its local correctness demo uses **synthetic data**. No production orders, revenue, or traffic volume are claimed. The new PostgreSQL persistence/export path has compiled and passed mock-based Java tests, but has not been exercised against a running database in the December 2026 verification.
 
 ## Technology stack
 
@@ -22,6 +27,7 @@ Restaurant browsing, authentication, shopping carts, and checkout use the backen
 | Frontend | React, TypeScript, Vite, React Router, Tailwind CSS, TanStack Query |
 | Backend | Java 21, Spring Boot, Spring Security, Spring Data JDBC, Caffeine |
 | Database | PostgreSQL 18 |
+| Analytics | Python standard library, SQLite, PostgreSQL CSV export, SQL fact/dimension models |
 | Development & testing | Docker Compose, Gradle Wrapper, JUnit 5, Mockito, Vitest, React Testing Library, Oxlint |
 
 ## Architecture
@@ -55,6 +61,10 @@ QuickBite/
         ├── pages/         # Discovery, restaurant, auth, and cart views
         ├── components/    # Reusable UI and feedback states
         └── lib/           # API client, queries, session, and types
+
+analytics/                 # Export, incremental warehouse, SQL metrics, tests, and verification
+performance/               # Isolated native PostgreSQL + real Spring Boot HTTP load harness
+.github/workflows/          # Analytics correctness checks
 ```
 
 ## Run locally
@@ -123,7 +133,7 @@ These are backend paths; the development frontend accesses them through the `/ap
 | POST | `/logout` | End the session |
 | GET | `/cart` | Retrieve the authenticated customer's cart |
 | POST | `/cart` | Add a menu item using `{"menu_id": 1}` |
-| POST | `/cart/checkout` | Clear the authenticated customer's cart |
+| POST | `/cart/checkout` | Archive checkout order/line snapshots and clear the cart; reject empty carts |
 
 ## Tests and build commands
 
@@ -146,9 +156,11 @@ npm run lint
 npm run build
 ```
 
-Frontend regression tests cover cart loading/retry, quantities and line totals, empty carts, successful and failed checkout, duplicate clicks, expired sessions, account changes, and late session checks after checkout. A local integration check also verified registration, login, repeated menu-item additions, server totals, successful checkout, and a subsequently empty cart against Spring Boot and PostgreSQL.
+Frontend regression tests cover cart loading/retry, quantities and line totals, empty carts, successful and failed checkout, duplicate clicks, expired sessions, account changes, and late session checks after checkout. A November 2026 local integration check verified the prior cart-clearing checkout against Spring Boot and PostgreSQL; that historical check does not verify the December order-persistence extension. Current verification and limitations are documented in [analytics/README.md](analytics/README.md).
+
+The December 13, 2026 publication check passed 19 analytics Python tests, 11 selected Java unit tests, 10 frontend tests, frontend lint/build, and the backend executable-jar build on macOS ARM64. The analytics fixture needs only Python 3.9+; its commands can also be used on Linux, but this check did not run on Linux. The native benchmark currently uses macOS hardware probes and an optional macOS ARM64 PostgreSQL bootstrap. No new database integration or load measurement was run during this publication check, and no production performance figures are claimed.
 
 ## Next steps
 
-- Add persistent order records and an order history view.
+- Add an order-history view and PostgreSQL integration tests for the new checkout/archive path.
 - Add end-to-end workflow tests and a hosted demonstration.
